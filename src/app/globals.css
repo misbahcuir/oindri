@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-jakarta);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-jakarta);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -128,47 +128,49 @@
     @apply font-sans;
   }
 }
-/* ---------- OINDRI brand ---------- */
+/* ---------- OINDRI brand: light, legal ---------- */
 :root {
-  --ink: #0d0c0b;          /* near-black, warm */
-  --ink-2: #171513;
-  --paper: #f3eee6;        /* ivory */
-  --muted-ink: #a39d94;
-  --brass: #c9a25a;        /* accent: brass / stage light */
-  --brass-soft: #e6cf9f;
-  --oxblood: #7a2632;      /* second accent: law-book leather */
-}
-.dark {
-  --background: var(--ink);
-  --foreground: var(--paper);
-  --primary: var(--brass);
-  --primary-foreground: var(--ink);
+  --paper: #faf8f4;        /* warm white, like good letter paper */
+  --paper-2: #f1ede5;      /* section band */
+  --navy: #13213c;         /* ink navy: legal, serious */
+  --navy-2: #2b3a57;
+  --muted-ink: #5d6678;
+  --gold: #b08a3e;         /* muted brass */
+  --gold-soft: #e8dcc0;
+  --line: #e3ddd1;
+
+  --background: var(--paper);
+  --foreground: var(--navy);
+  --primary: var(--navy);
+  --primary-foreground: #ffffff;
   --muted-foreground: var(--muted-ink);
-  --border: rgb(243 238 230 / 0.12);
-  --ring: var(--brass);
+  --border: var(--line);
+  --ring: var(--gold);
 }
 @theme inline {
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --color-brass: var(--brass);
-  --color-brass-soft: var(--brass-soft);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-oxblood: var(--oxblood);
+  --color-paper-2: var(--paper-2);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-line: var(--line);
 }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-::selection { background: var(--brass); color: var(--ink); }
+::selection { background: var(--gold-soft); color: var(--navy); }
 
 /* hover micro-interactions */
 .lift { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
-.lift:hover { transform: translateY(-2px); }
+.lift:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgb(19 33 60 / .35); }
 .zoom-frame { overflow: hidden; }
 .zoom-frame img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
 .zoom-frame:hover img, .group:hover .zoom-frame img { transform: scale(1.03); }
 .draw { background: linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s cubic-bezier(.2,.7,.2,1); }
 .draw:hover, .group:hover .draw { background-size: 100% 1px; }
-.btn { transition: transform .2s, background-color .2s, color .2s, box-shadow .2s; }
+.btn { transition: transform .2s, background-color .2s, color .2s, box-shadow .2s, border-color .2s; }
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: translateY(1px) scale(.98); }
 @media (prefers-reduced-motion: reduce) {

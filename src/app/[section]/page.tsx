@@ -23,10 +23,10 @@ export default async function SectionPage({ params }: PageProps<"/[section]">) {
 
   return (
     <main id="main" className="mx-auto flex min-h-[80svh] w-full max-w-[1320px] flex-col justify-center px-6 pt-32 pb-24 md:px-10">
-      <p className="font-mono text-xs uppercase tracking-[0.25em] text-brass">{s.no}</p>
-      <h1 className="mt-6 font-serif text-[clamp(3rem,7vw,6.5rem)] leading-[0.95]">{s.title}</h1>
-      <p className="mt-6 max-w-xl text-lg text-paper/75">{s.line}</p>
-      <Link href="/#work" className="draw mt-12 self-start py-2 text-sm text-brass-soft">← All sections</Link>
+      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">{s.no}</p>
+      <h1 className="mt-5 text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[1] tracking-tight">{s.title}</h1>
+      <p className="mt-6 max-w-xl text-lg text-muted-foreground">{s.line}</p>
+      <Link href="/#work" className="draw mt-12 self-start py-2 text-sm font-medium text-navy">← All sections</Link>
     </main>
   );
 }
