@@ -29,7 +29,7 @@ export default function Home() {
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_45%,#d9f0ec_0%,transparent_55%)]" />
         <div className={`${wrap} relative grid items-center gap-6 md:grid-cols-[1.15fr_1fr]`}>
           <div>
-            <h1 aria-label={person.name} className="text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[0.95] tracking-[-0.03em]">
+            <h1 aria-label={person.name} className="flex flex-nowrap gap-x-[0.24em] whitespace-nowrap text-[10.4vw] font-bold leading-[0.95] tracking-[-0.03em] md:block md:text-[clamp(3rem,8vw,6.5rem)]">
               <BlurText text={person.first} animateBy="letters" direction="bottom" delay={50} trigger="load" />
               <BlurText text={person.last} animateBy="letters" direction="bottom" delay={50} trigger="load" className="text-teal" />
             </h1>

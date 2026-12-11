@@ -393,3 +393,13 @@ export const topAwards = [
   { year: "2019", title: "Best Speaker", meta: "Dhaka University Debating Society" },
   { year: "2018", title: "Best Presenter", meta: "D Teen Summit" },
 ];
+
+/* ---------- menu: the 12 pages in 6 groups ---------- */
+export const menu: { label: string; slugs: string[] }[] = [
+  { label: "About", slugs: ["about", "training"] },
+  { label: "Law & Research", slugs: ["law", "research"] },
+  { label: "Speaking", slugs: ["debate", "hosting"] },
+  { label: "Arts", slugs: ["performing", "film", "writing"] },
+  { label: "Leadership", slugs: ["leadership", "events"] },
+  { label: "Awards", slugs: ["awards"] },
+];
