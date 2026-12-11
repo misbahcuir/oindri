@@ -24,7 +24,7 @@ function useMaterials() {
       }),
       goldMatte: new THREE.MeshPhysicalMaterial({ color: "#b98c3e", metalness: 1, roughness: 0.32 }),
       navy: new THREE.MeshPhysicalMaterial({
-        color: "#16233f",
+        color: "#0b4f4a",
         metalness: 0.1,
         roughness: 0.25,
         clearcoat: 1,
@@ -155,7 +155,7 @@ export default function HeroScene() {
       <ambientLight intensity={0.25} />
       <directionalLight position={[3, 6, 4]} intensity={1.2} />
       <Scales />
-      <ContactShadows position={[0, -1.26, 0]} opacity={0.3} scale={3.6} blur={2.8} far={1.6} color="#13213c" />
+      <ContactShadows position={[0, -1.26, 0]} opacity={0.3} scale={3.6} blur={2.8} far={1.6} color="#0b4f4a" />
       {/* Studio reflections built locally (no network): soft panels around the object */}
       <Environment resolution={256}>
         <color attach="background" args={["#5a5046"]} />

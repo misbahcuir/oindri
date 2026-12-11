@@ -9,7 +9,7 @@ const links = [
   { href: "/law", label: "Law" },
   { href: "/debate", label: "Debate" },
   { href: "/hosting", label: "Hosting" },
-  { href: "/#work", label: "All work" },
+  { href: "/awards", label: "Awards" },
 ];
 
 export default function SiteNav() {
@@ -26,7 +26,7 @@ export default function SiteNav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? "border-b border-line bg-paper/90 backdrop-blur-md" : "bg-transparent"
+        scrolled || open ? "border-b border-line bg-white/90 backdrop-blur-md" : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-6 md:px-10">
@@ -34,10 +34,10 @@ export default function SiteNav() {
           {person.name}
         </Link>
 
-        <ul className="hidden items-center gap-8 text-sm text-navy/70 md:flex">
+        <ul className="hidden items-center gap-8 text-sm text-ink-soft md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="draw py-1 hover:text-navy">
+              <Link href={l.href} className="draw py-1 hover:text-ink">
                 {l.label}
               </Link>
             </li>
@@ -45,9 +45,9 @@ export default function SiteNav() {
           <li>
             <Link
               href="/#contact"
-              className="btn rounded-full bg-navy px-4 py-2 text-white hover:bg-navy-2"
+              className="btn rounded-full bg-teal px-4 py-2 font-medium text-white hover:bg-teal-deep"
             >
-              Get in touch
+              Contact
             </Link>
           </li>
         </ul>
@@ -61,16 +61,16 @@ export default function SiteNav() {
           onClick={() => setOpen((v) => !v)}
         >
           <span className="relative block h-3 w-6">
-            <span className={`absolute left-0 h-px w-6 bg-navy transition ${open ? "top-1.5 rotate-45" : "top-0"}`} />
-            <span className={`absolute left-0 h-px w-6 bg-navy transition ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+            <span className={`absolute left-0 h-px w-6 bg-ink transition ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+            <span className={`absolute left-0 h-px w-6 bg-ink transition ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
           </span>
         </button>
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] bg-paper px-6 pt-8 md:hidden">
+        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] bg-white px-6 pt-8 md:hidden">
           <ul className="space-y-2">
-            {[...links, { href: "/#contact", label: "Get in touch" }].map((l) => (
+            {[...links, { href: "/#contact", label: "Contact" }].map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}

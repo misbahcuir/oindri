@@ -128,43 +128,43 @@
     @apply font-sans;
   }
 }
-/* ---------- OINDRI brand: light, legal ---------- */
+/* ---------- OINDRI brand: white + teal ---------- */
 :root {
-  --paper: #faf8f4;        /* warm white, like good letter paper */
-  --paper-2: #f1ede5;      /* section band */
-  --navy: #13213c;         /* ink navy: legal, serious */
-  --navy-2: #2b3a57;
-  --muted-ink: #5d6678;
-  --gold: #b08a3e;         /* muted brass */
-  --gold-soft: #e8dcc0;
-  --line: #e3ddd1;
+  --white: #ffffff;
+  --mist: #f2f8f7;         /* faint teal band */
+  --ink: #0e1f22;          /* near-black with a teal cast */
+  --ink-soft: #4b5d61;
+  --teal: #0f766e;         /* primary */
+  --teal-deep: #0b4f4a;
+  --teal-soft: #ccebe7;
+  --line: #e2ecea;
 
-  --background: var(--paper);
-  --foreground: var(--navy);
-  --primary: var(--navy);
+  --background: var(--white);
+  --foreground: var(--ink);
+  --primary: var(--teal);
   --primary-foreground: #ffffff;
-  --muted-foreground: var(--muted-ink);
+  --muted-foreground: var(--ink-soft);
   --border: var(--line);
-  --ring: var(--gold);
+  --ring: var(--teal);
 }
 @theme inline {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-navy: var(--navy);
-  --color-navy-2: var(--navy-2);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
+  --color-mist: var(--mist);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-soft: var(--teal-soft);
   --color-line: var(--line);
 }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-::selection { background: var(--gold-soft); color: var(--navy); }
+::selection { background: var(--teal-soft); color: var(--ink); }
 
 /* hover micro-interactions */
 .lift { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
-.lift:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgb(19 33 60 / .35); }
+.lift:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgb(14 31 34 / .3); }
 .zoom-frame { overflow: hidden; }
 .zoom-frame img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
 .zoom-frame:hover img, .group:hover .zoom-frame img { transform: scale(1.03); }
