@@ -383,9 +383,9 @@ export const stats = [
 
 /** Three areas the homepage leads with. */
 export const featured = [
-  { slug: "law", title: "Law & Academia", text: "Research Secretary of the CU Moot Court Society. Writing her LLB thesis.", image: img("graduation") },
-  { slug: "debate", title: "Debate & Oratory", text: "Champion and Best Speaker, Dhaka University Debating Society school competition.", image: img("debate-school") },
-  { slug: "hosting", title: "Anchoring & Hosting", text: "Stage anchor and moderator. Best Presenter, D Teen Summit.", image: img("hosting-stage") },
+  { slug: "law-research", title: "Law & Research", text: "Research Secretary of the CU Moot Court Society. Writing her LLB thesis.", image: img("graduation") },
+  { slug: "speaking", title: "Debate & Oratory", text: "Champion and Best Speaker, Dhaka University Debating Society school competition.", image: img("debate-school") },
+  { slug: "speaking#hosting", title: "Anchoring & Hosting", text: "Stage anchor and moderator. Best Presenter, D Teen Summit.", image: img("hosting-stage") },
 ];
 
 export const topAwards = [
@@ -394,12 +394,21 @@ export const topAwards = [
   { year: "2018", title: "Best Presenter", meta: "D Teen Summit" },
 ];
 
-/* ---------- menu: the 12 pages in 6 groups ---------- */
-export const menu: { label: string; slugs: string[] }[] = [
-  { label: "About", slugs: ["about", "training"] },
-  { label: "Law & Research", slugs: ["law", "research"] },
-  { label: "Speaking", slugs: ["debate", "hosting"] },
-  { label: "Arts", slugs: ["performing", "film", "writing"] },
-  { label: "Leadership", slugs: ["leadership", "events"] },
-  { label: "Awards", slugs: ["awards"] },
+/* ---------- menu: the 12 pages in 6 groups; each group is one page ---------- */
+export type Group = { slug: string; label: string; line: string; slugs: string[] };
+
+export const menu: Group[] = [
+  { slug: "about", label: "About", line: "Biography, education and training", slugs: ["about", "training"] },
+  { slug: "law-research", label: "Law & Research", line: "Legal education, moot court and research", slugs: ["law", "research"] },
+  { slug: "speaking", label: "Speaking", line: "Debate, oratory, anchoring and hosting", slugs: ["debate", "hosting"] },
+  { slug: "arts", label: "Arts", line: "Performance, film and writing", slugs: ["performing", "film", "writing"] },
+  { slug: "leadership", label: "Leadership", line: "Roles, initiatives and events", slugs: ["leadership", "events"] },
+  { slug: "awards", label: "Awards", line: "Honours, awards and distinctions", slugs: ["awards"] },
 ];
+
+export const groupBySlug = (slug: string) => menu.find((g) => g.slug === slug);
+/** Link to a section: its group page plus an anchor (no anchor when it leads the group). */
+export const sectionHref = (slug: string) => {
+  const g = menu.find((m) => m.slugs.includes(slug))!;
+  return g.slugs[0] === slug ? `/${g.slug}` : `/${g.slug}#${slug}`;
+};

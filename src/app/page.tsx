@@ -7,7 +7,7 @@ import BlurText from "@/components/reactbits/BlurText";
 import RotatingText from "@/components/reactbits/RotatingText";
 import CountUp from "@/components/reactbits/CountUp";
 import Magnet from "@/components/reactbits/Magnet";
-import { featured, pages, person, stats, topAwards } from "@/lib/content";
+import { featured, menu, person, stats, topAwards } from "@/lib/content";
 
 const wrap = "mx-auto w-full max-w-[1240px] px-6 md:px-10";
 const h2 = "max-w-3xl text-[clamp(2rem,4.2vw,3.4rem)] font-semibold leading-[1.08] tracking-tight";
@@ -151,11 +151,11 @@ export default function Home() {
         <div className={wrap}>
           <Heading text="Explore her work." className={h2} />
           <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {pages.map((p) => (
+            {menu.map((p) => (
               <li key={p.slug}>
                 <Link href={`/${p.slug}`} className="lift group flex h-full items-center justify-between gap-4 rounded-2xl border border-line p-5 hover:border-teal">
                   <span>
-                    <span className="block font-semibold">{p.title}</span>
+                    <span className="block text-lg font-semibold">{p.label}</span>
                     <span className="mt-1 block text-sm text-muted-foreground">{p.line}</span>
                   </span>
                   <span aria-hidden className="text-teal transition-transform duration-300 group-hover:translate-x-1">→</span>

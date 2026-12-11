@@ -4,12 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { bySlug, menu, person } from "@/lib/content";
+import { menu, person } from "@/lib/content";
 
-const groups = menu.map((g) => ({
-  label: g.label,
-  links: g.slugs.map((s) => ({ href: `/${s}`, label: bySlug(s)!.title })),
-}));
+const links = menu.map((g) => ({ href: `/${g.slug}`, label: g.label }));
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const item = {
@@ -55,41 +52,18 @@ export default function SiteNav() {
           {person.name}
         </Link>
 
-        {/* desktop: six groups, each opens a small panel of its pages */}
+        {/* desktop: the six group pages */}
         <ul className="hidden items-center gap-1 text-sm text-ink-soft lg:flex">
-          {groups.map((g) =>
-            g.links.length === 1 ? (
-              <li key={g.label}>
-                <Link href={g.links[0].href} className="block rounded-full px-3 py-2 hover:bg-mist hover:text-ink">
-                  {g.label}
-                </Link>
-              </li>
-            ) : (
-              <li key={g.label} className="group relative">
-                <button
-                  type="button"
-                  aria-haspopup="true"
-                  className="flex items-center gap-1 rounded-full px-3 py-2 hover:bg-mist hover:text-ink group-focus-within:bg-mist group-focus-within:text-ink"
-                >
-                  {g.label}
-                  <svg aria-hidden width="10" height="10" viewBox="0 0 10 10" className="transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180">
-                    <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-                  </svg>
-                </button>
-                <div className="invisible absolute left-1/2 top-full -translate-x-1/2 translate-y-1 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                  <ul className="w-64 rounded-2xl border border-line bg-white p-2 shadow-[0_20px_40px_-20px_rgb(14_31_34/0.25)]">
-                    {g.links.map((l) => (
-                      <li key={l.href}>
-                        <Link href={l.href} className="block rounded-xl px-3 py-2.5 text-ink hover:bg-mist hover:text-teal">
-                          {l.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            )
-          )}
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                className={`block rounded-full px-3 py-2 hover:bg-mist hover:text-ink ${pathname === l.href ? "font-medium text-teal" : ""}`}
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
           <li className="ml-3">
             <Link href="/#contact" className="btn block rounded-full bg-teal px-4 py-2 font-medium text-white hover:bg-teal-deep">
               Contact
@@ -133,33 +107,15 @@ export default function SiteNav() {
               exit="hide"
               variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.15 } }, hide: {} }}
             >
-              {groups.map((g) => (
-                <motion.li key={g.label} variants={item}>
-                  {g.links.length === 1 ? (
-                    <Link
-                      href={g.links[0].href}
-                      onClick={close}
-                      className={`text-3xl font-semibold tracking-tight ${pathname === g.links[0].href ? "text-teal" : ""}`}
-                    >
-                      {g.label}
-                    </Link>
-                  ) : (
-                    <>
-                      <p className="text-3xl font-semibold tracking-tight">{g.label}</p>
-                      <div className="mt-1 flex flex-wrap justify-center gap-x-4">
-                        {g.links.map((l) => (
-                          <Link
-                            key={l.href}
-                            href={l.href}
-                            onClick={close}
-                            className={`py-1.5 text-sm ${pathname === l.href ? "font-semibold text-teal" : "text-ink-soft hover:text-teal"}`}
-                          >
-                            {l.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </>
-                  )}
+              {links.map((l) => (
+                <motion.li key={l.href} variants={item}>
+                  <Link
+                    href={l.href}
+                    onClick={close}
+                    className={`block py-1 text-4xl font-semibold tracking-tight ${pathname === l.href ? "text-teal" : "hover:text-teal"}`}
+                  >
+                    {l.label}
+                  </Link>
                 </motion.li>
               ))}
               <motion.li variants={item} className="mt-2">

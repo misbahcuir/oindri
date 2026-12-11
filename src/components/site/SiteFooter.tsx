@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { pages, person } from "@/lib/content";
+import { menu, person } from "@/lib/content";
 
 export default function SiteFooter() {
   return (
@@ -20,10 +20,10 @@ export default function SiteFooter() {
           </div>
         </div>
         <ul className="grid grid-cols-2 gap-x-8 sm:grid-cols-3">
-          {pages.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/${p.slug}`} className="draw inline-block py-2 text-sm text-ink-soft hover:text-ink">
-                {p.title}
+          {menu.map((g) => (
+            <li key={g.slug}>
+              <Link href={`/${g.slug}`} className="draw inline-block py-2 text-sm text-ink-soft hover:text-ink">
+                {g.label}
               </Link>
             </li>
           ))}
