@@ -130,17 +130,47 @@
 }
 /* ---------- OINDRI brand ---------- */
 :root {
-  --brand: #8b5cf6;        /* electric violet */
-  --brand-soft: #c4b5fd;
-  --brand-deep: #4c1d95;
-  --ink: #07060b;
+  --ink: #0d0c0b;          /* near-black, warm */
+  --ink-2: #171513;
+  --paper: #f3eee6;        /* ivory */
+  --muted-ink: #a39d94;
+  --brass: #c9a25a;        /* accent: brass / stage light */
+  --brass-soft: #e6cf9f;
+  --oxblood: #7a2632;      /* second accent: law-book leather */
 }
 .dark {
   --background: var(--ink);
-  --primary: var(--brand);
-  --primary-foreground: #ffffff;
-  --ring: var(--brand);
+  --foreground: var(--paper);
+  --primary: var(--brass);
+  --primary-foreground: var(--ink);
+  --muted-foreground: var(--muted-ink);
+  --border: rgb(243 238 230 / 0.12);
+  --ring: var(--brass);
+}
+@theme inline {
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --color-brass: var(--brass);
+  --color-brass-soft: var(--brass-soft);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-oxblood: var(--oxblood);
 }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-::selection { background: var(--brand); color: #fff; }
+::selection { background: var(--brass); color: var(--ink); }
+
+/* hover micro-interactions */
+.lift { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+.lift:hover { transform: translateY(-2px); }
+.zoom-frame { overflow: hidden; }
+.zoom-frame img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.zoom-frame:hover img, .group:hover .zoom-frame img { transform: scale(1.03); }
+.draw { background: linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s cubic-bezier(.2,.7,.2,1); }
+.draw:hover, .group:hover .draw { background-size: 100% 1px; }
+.btn { transition: transform .2s, background-color .2s, color .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .lift, .zoom-frame img, .btn, .draw { transition: none; }
+}
