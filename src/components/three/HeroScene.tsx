@@ -144,9 +144,10 @@ function Scales() {
   );
 }
 
-export default function HeroScene() {
+export default function HeroScene({ active = true }: { active?: boolean }) {
   return (
     <Canvas
+      frameloop={active ? "always" : "never"}
       camera={{ position: [0, 0.9, 6.4], fov: 34 }}
       dpr={[1, 2]}
       gl={{ alpha: true, antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}

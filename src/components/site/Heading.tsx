@@ -19,8 +19,8 @@ export default function Heading({
       splitType="words"
       effect="rise"
       mask
-      delay={45}
-      duration={0.8}
+      delay={25}
+      duration={0.5}
       trigger="view"
       textAlign="left"
       className={className}
